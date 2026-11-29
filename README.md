@@ -52,29 +52,6 @@ python check_db.py
 
 Bali runs automatically in AWS every weekday, with no manual steps.
 
-## Known limitations
-
-- `yfinance` is an unofficial data source (it reads Yahoo Finance data). Data can be incomplete, delayed or change without notice, so this project is meant for learning and personal experimentation.
-- Data validation is still basic.
-- Bali is currently a data collection and processing script. It is not yet an AI agent.
-- The output is data and analysis only, **not investment advice**.
-
-## Roadmap
-
-- [x] Automatic daily run
-- [x] Cloud deployment on AWS (scheduled run on EC2)
-- [ ] Database backup (EVS snapshot or Amazon S3)
-- [ ] CloudWatch Logs for the full run output and failure alerts
-- [ ] Stronger data validation
-- [ ] Charts and generated reports
-- [ ] Analysis of the collected data
-- [ ] Infrastructure as Code (AWS CloudFormation)
-- [ ] AI-agent functions and a multi-agent team (researcher, analyst, tester, coder, coordinator)
-
-## Author
-
-Built by Királyhidi Nóra as part of a career change toward AI and cloud development.
-
 
 ### Architecture
 
@@ -121,12 +98,12 @@ flowchart LR
             "Effect": "Allow",
             "Action": "ssm:SendCommand",
             "Resource": [
-                "arn:aws:ec2:eu-north-1:<ACCOUNT_ID>:instance/<INSTANCE_ID",
+                "arn:aws:ec2:eu-north-1:<ACCOUNT_ID>:instance/<INSTANCE_ID>",
                 "arn:aws:ssm:eu-north-1::document/AWS-RunShellScript"
-                ]
-            }
-        ]
-    }
+            ]
+        }
+    ]
+}
 ```
 
 ### Trust policy
@@ -161,7 +138,25 @@ cd /home/ssm-user/bali-asian-stock-data-fetcher && sudo -u ssm-user timeout 20m 
 
 Amazon EC2 (Amazon Linux 2023, t3.micro) · Amazon EventBridge Scheduler · AWS Systems Manager (Session Manager, Run Command) · AWS IAM · AWS KMS · AWS CloudTrail · AWS Budgets
 
-### Next steps
+## Known limitations
 
-- CloudWatch Logs for the full run output and failure alerts
-- Infrastructure as Code (AWS CloudFormation)
+- `yfinance` is an unofficial data source (it reads Yahoo Finance data). Data can be incomplete, delayed or change without notice, so this project is meant for learning and personal experimentation.
+- Data validation is still basic.
+- Bali is currently a data collection and processing script. It is not yet an AI agent.
+- The output is data and analysis only, **not investment advice**.
+
+## Roadmap
+
+- [x] Automatic daily run
+- [x] Cloud deployment on AWS (scheduled run on EC2)
+- [ ] Database backup (EBS snapshot or Amazon S3)
+- [ ] CloudWatch Logs for the full run output and failure alerts
+- [ ] Stronger data validation
+- [ ] Charts and generated reports
+- [ ] Analysis of the collected data
+- [ ] Infrastructure as Code (AWS CloudFormation)
+- [ ] AI-agent functions and a multi-agent team (researcher, analyst, tester, coder, coordinator)
+
+## Author
+
+Built by Királyhidi Nóra as part of a career change toward AI and cloud development.
