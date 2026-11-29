@@ -52,7 +52,6 @@ python check_db.py
 
 Bali runs automatically in AWS every weekday, with no manual steps.
 
-
 ### Architecture
 
 ```mermaid
