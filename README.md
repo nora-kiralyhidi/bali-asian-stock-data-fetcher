@@ -48,6 +48,10 @@ The database file `bali_data.db` is created automatically on the first run. To c
 python check_db.py
 ```
 
+## Deployment on AWS
+
+Bali runs automatically in AWS every weekday, with no manual steps.
+
 ## Known limitations
 
 - `yfinance` is an unofficial data source (it reads Yahoo Finance data). Data can be incomplete, delayed or change without notice, so this project is meant for learning and personal experimentation.
@@ -57,20 +61,20 @@ python check_db.py
 
 ## Roadmap
 
+- [x] Automatic daily run
+- [x] Cloud deployment on AWS (scheduled run on EC2)
+- [ ] Database backup (EVS snapshot or Amazon S3)
+- [ ] CloudWatch Logs for the full run output and failure alerts
 - [ ] Stronger data validation
 - [ ] Charts and generated reports
-- [x] Automatic daily run
 - [ ] Analysis of the collected data
-- [x] Cloud deployment on AWS (scheduled run, storage)
+- [ ] Infrastructure as Code (AWS CloudFormation)
 - [ ] AI-agent functions and a multi-agent team (researcher, analyst, tester, coder, coordinator)
 
 ## Author
 
 Built by Királyhidi Nóra as part of a career change toward AI and cloud development.
 
-## Deployment on AWS
-
-Bali runs automatically in AWS every weekday, with no manual steps.
 
 ### Architecture
 
