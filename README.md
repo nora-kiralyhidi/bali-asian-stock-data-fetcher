@@ -38,7 +38,7 @@ Python · pandas · yfinance · SQLite
 ## How to run
 
 ```bash
-pip install pandas yfinance
+pip install -r requirements.txt
 python asia_app.py
 ```
 
