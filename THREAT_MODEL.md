@@ -32,3 +32,15 @@ A trust boundary is a point where data or control passes between parts that are 
 | TB5 | Systems Manager -> EC2 operating system | Shell commands run as `ssm-user` | A4, A5, A7 |
 
 There is no boundary from the internet directly into the EC2 instance: it has no inbound rules and no SSH key, so all access goes through TB5.
+
+## 4. Threats (STRIDE)
+
+Each threat is linked to a trust boundary (TB) from section 3. Status shows whether the mitigation is already in place (Done) or still planned (Planned).
+
+| ID | Boundary | STRIDE | Threat | Mitigation | Status |
+|---|---|---|---|---|---|
+| T1 | TB1 | Spoofing | Someone steals my password and logs in to AWS or GitHub | MFA on the AWS account and 2FA on GitHub | Done |
+| T2 | TB1 | Repudation | A change is made in AWS and nobody can tell who made it | CloudTrail event history records API calls | Done |
+| T3 | TB1 | Information disclosure | Account ID, Instance ID or personal email leaks through screenshots or commits | Placeholders in public files; GitHub noreply email for commits | Planned (noreply) |
+| T4 | TB2 | Tampering | A malicious or compromised Python package is installed (supply chain attack) | Exact versions pinned in requirements.txt; scan with pip-audit | Partly done |
+| T5 | TB2 | Tampering | Someone changes the source code in the repository | Only I can push; protected by T1 | Done |
