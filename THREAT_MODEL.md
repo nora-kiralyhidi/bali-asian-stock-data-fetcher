@@ -18,3 +18,17 @@ Bali is a Python script that downloads public stock prices with `yfinance` and s
 | A6 | Collected data (SQLite on encrypted EBS) | The result of the daily runs; public market data, so not secret | Integrity, Availability |
 | A7 | Daily automated run | The purpose of the system | Availability |
 | A8 | Identifying information (Account ID, Instance ID, personal email) | Helps an attacker target the account | Confidentiality |
+
+## 3. Trust boundaries
+
+A trust boundary is a point where data or control passes between parts that are trusted to different degrees. Most threats appear at these points, so section 4 examines each one with STRIDE.
+
+| ID | Boundary | What crosses it | RElated assets |
+|---|---|---|---|
+| TB1 | My devices -> AWS console and GitHub | Logins, configuration changes, code commits | A1, A2, A8 |
+| TB2 | GitHub and PyPI -> EC2 instance | Source code (`git pull`) and Python packages (`pip install`) | A3, A5 |
+| TB3 | Yahoo Finance -> Bali | Stock price data downloaded by `yfinance` | A6 |
+| TB4 | EventBridge Scheduler -> EC2 (via IAM role) | The command that starts the instance | A4, A5, A7 |
+| TB5 | Systems Manager -> EC2 operating system | Shell commands run as `ssm-user` | A4, A5, A7 |
+
+There is no boundary from the internet directly into the EC2 instance: it has no inbound rules and no SSH key, so all access goes through TB5.
