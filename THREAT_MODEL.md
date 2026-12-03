@@ -23,7 +23,7 @@ Bali is a Python script that downloads public stock prices with `yfinance` and s
 
 A trust boundary is a point where data or control passes between parts that are trusted to different degrees. Most threats appear at these points, so section 4 examines each one with STRIDE.
 
-| ID | Boundary | What crosses it | RElated assets |
+| ID | Boundary | What crosses it | Related assets |
 |---|---|---|---|
 | TB1 | My devices -> AWS console and GitHub | Logins, configuration changes, code commits | A1, A2, A8 |
 | TB2 | GitHub and PyPI -> EC2 instance | Source code (`git pull`) and Python packages (`pip install`) | A3, A5 |
