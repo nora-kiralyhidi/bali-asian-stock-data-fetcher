@@ -40,7 +40,15 @@ Each threat is linked to a trust boundary (TB) from section 3. Status shows whet
 | ID | Boundary | STRIDE | Threat | Mitigation | Status |
 |---|---|---|---|---|---|
 | T1 | TB1 | Spoofing | Someone steals my password and logs in to AWS or GitHub | MFA on the AWS account and 2FA on GitHub | Done |
-| T2 | TB1 | Repudation | A change is made in AWS and nobody can tell who made it | CloudTrail event history records API calls | Done |
+| T2 | TB1 | Repudiation | A change is made in AWS and nobody can tell who made it | CloudTrail event history records API calls | Done |
 | T3 | TB1 | Information disclosure | Account ID, Instance ID or personal email leaks through screenshots or commits | Placeholders in public files; GitHub noreply email for commits | Planned (noreply) |
 | T4 | TB2 | Tampering | A malicious or compromised Python package is installed (supply chain attack) | Exact versions pinned in requirements.txt; scan with pip-audit | Partly done |
 | T5 | TB2 | Tampering | Someone changes the source code in the repository | Only I can push; protected by T1 | Done |
+| T6 | TB3 | Spoofing | A fake server pretends to be Yahoo Finance | HTTPS with certificate verification (certifi) | Done |
+| T7 | TB3 | Tampering | Incomplete or wrong data is saved to the database | Basic validation; failed tickers are listed | Partly done |
+| T8 | TB3 | Denial of service | Yahoo Finance blocks requests or returns no data, and Bali crashes on empty data | Handle empty results without crashing | Planned |
+| T9 | TB4 | Elevation or privilege | The scheduler role is misused to do more than start the instance | Least privilege: one instance, one document; trust policy with AWS:SourceAccount | Done |
+| T10 | TB4 | Denial of service | A scheduler run fails and nobody notices | Run Command history; CloudWatch alerts | Partly done |
+| T11 | TB5 | Elevation of privilege | Bali runs as ssm-user, which has passwordless sudo by default | Bali runs as non-root; remove sudo or use a dedicated user | Partly done |
+| T12 | TB5 | Information disclosure | Temporary credentials are stolen from the instance metadata service | IMDSv2 required | Done |
+| T13 | TB5 | Denial of service (cost) | The instance keeps running after a failed run and creates costs | 20-minute timeout, shutdown always runs; monthly budges alert | Done |
