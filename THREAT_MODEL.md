@@ -47,8 +47,23 @@ Each threat is linked to a trust boundary (TB) from section 3. Status shows whet
 | T6 | TB3 | Spoofing | A fake server pretends to be Yahoo Finance | HTTPS with certificate verification (certifi) | Done |
 | T7 | TB3 | Tampering | Incomplete or wrong data is saved to the database | Basic validation; failed tickers are listed | Partly done |
 | T8 | TB3 | Denial of service | Yahoo Finance blocks requests or returns no data, and Bali crashes on empty data | Handle empty results without crashing | Planned |
-| T9 | TB4 | Elevation or privilege | The scheduler role is misused to do more than start the instance | Least privilege: one instance, one document; trust policy with AWS:SourceAccount | Done |
+| T9 | TB4 | Elevation of privilege | The scheduler role is misused to do more than start the instance | Least privilege: one instance, one document; trust policy with aws:SourceAccount | Done |
 | T10 | TB4 | Denial of service | A scheduler run fails and nobody notices | Run Command history; CloudWatch alerts | Partly done |
 | T11 | TB5 | Elevation of privilege | Bali runs as ssm-user, which has passwordless sudo by default | Bali runs as non-root; remove sudo or use a dedicated user | Partly done |
 | T12 | TB5 | Information disclosure | Temporary credentials are stolen from the instance metadata service | IMDSv2 required | Done |
-| T13 | TB5 | Denial of service (cost) | The instance keeps running after a failed run and creates costs | 20-minute timeout, shutdown always runs; monthly budges alert | Done |
+| T13 | TB5 | Denial of service (cost) | The instance keeps running after a failed run and creates costs | 20-minute timeout, shutdown always runs; monthly budget alert | Done |
+
+## 5. Review
+
+Status on 4 December 2026: 13 threats identified, 7 done, 4 partly done, 2 planned.
+
+Next steps, ordered by risk (likelihood x impact):
+
+1. **T11**: run Bali as a dedicated user without sudo (highest impact: full control of the server)
+2. **T8**: handle empty data without crashing (known bug, easy fix)
+3. **T3**: use the GitHub noreply email for commits
+4. **T4**: scan dependencies with pip-audit
+5. **T10**: add CloudWatch Logs and failure alerts
+6. **T7**: stronger data validation
+
+This threat model is reviewed whenever the system changes, for example when a new AWS service or a new agent is added.
