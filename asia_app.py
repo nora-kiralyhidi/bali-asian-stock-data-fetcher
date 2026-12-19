@@ -85,6 +85,11 @@ for item in portfolio:
             first_close = float(close_data.iloc[0])
             last_close = float(close_data.iloc[-1])
 
+            if pd.isna(first_close) or pd.isna(last_close):
+                print(f"WARNING: Missing price (NaN) for {name} ({ticker})")
+                failed_tickers.append(ticker)
+                continue
+
             change_pct = ((last_close - first_close) / first_close) * 100
             print(name, first_close, last_close, change_pct)
 
