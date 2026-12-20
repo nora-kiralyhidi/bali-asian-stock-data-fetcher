@@ -11,6 +11,7 @@ This is a learning project. I am building it step by step, with the help of AI a
 - Saves the results to a local SQLite database (one row per ticker per day; running the script again on the same day updates the rows instead of duplicating them)
 - Prints a report sorted by sector
 - Handles missing data and errors, and lists the tickers that failed
+- Skips tickers whose first or latest closing price is missing (NaN) and lists them as failed
 
 ## Coverage
 
@@ -34,6 +35,9 @@ Python · pandas · yfinance · SQLite
 | `asia_app.py` | Main script: downloads data, builds the report |
 | `bali_memory.py` | SQLite layer: creates the database and saves reports |
 | `check_db.py` | Small helper that counts the rows in the database |
+| `migrate_sectors.py` | One-time migration: renames sector names to English in the database |
+| `requirements.txt` | Pinned dependency versions |
+| `THREAT_MODEL.md` | Threat model: assets, trust boundaries, STRIDE threats |
 
 ## How to run
 
@@ -79,6 +83,7 @@ flowchart LR
 - **Fail-safe**: 20 minute timeout, and the server shuts down even if the script fails
 - **Account security**: MFA enabled, monthly budget alert
 - **Verified with AWS CloudTrail**: the scheduled start was performed by the scheduler role (`AssumedRole`)
+- **Threat model**: assets, trust boundaries and STRIDE threats are documented in [THREAT_MODEL.md](THREAT_MODEL.md)
 
 ### IAM permission policy (scheduler role)
 
@@ -140,7 +145,8 @@ Amazon EC2 (Amazon Linux 2023, t3.micro) · Amazon EventBridge Scheduler · AWS 
 ## Known limitations
 
 - `yfinance` is an unofficial data source (it reads Yahoo Finance data). Data can be incomplete, delayed or change without notice, so this project is meant for learning and personal experimentation.
-- Data validation is still basic.
+- Data validation is still basic: missing prices are detected, but unrealistic values are not.
+- There is no automatic database backup yet (see Roadmap).
 - Bali is currently a data collection and processing script. It is not yet an AI agent.
 - The output is data and analysis only, **not investment advice**.
 
