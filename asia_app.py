@@ -74,7 +74,6 @@ for item in portfolio:
         print(f"Bali is now downloading data for: {ticker} - {name}")
         data = yf.download(ticker, period="5d", progress=False)
         print(f"Ticker: {ticker} | Empty data: {data.empty}")
-        print(data.tail(2))
     
         if not data.empty:
             # Make sure we treat the 'Close' column correctly, whether it's a DataFrame or Series
@@ -107,15 +106,14 @@ for item in portfolio:
     except Exception as e:
         print(f"Error occurred while fetching data for {name} ({ticker}): {e}")
         failed_tickers.append(ticker)
+print("Failed tickers:", failed_tickers)
 # Create the pandas DataFrame from the collected report data, sort it by sector, and reset the index
 report_df = pd.DataFrame(report_data)
 report_df = report_df.sort_values(by="Sector").reset_index(drop=True)
 print("Successfully processed stocks:", len(report_df))
 
-print("Report data:", report_data)
 print("Columns:", report_df.columns.tolist())
 print("Number of data rows:", len(report_df))
 
 print("\n" + report_df.to_string(index=False))
-print("Failed tickers:", failed_tickers)
 print("\n--- Bali successfully completed with sector-specific data! ---")
