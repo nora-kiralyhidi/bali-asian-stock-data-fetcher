@@ -73,6 +73,13 @@ flowchart LR
 2. **10:05**: a second schedule sends an SSM Run Command that runs Bali as a non-root user, then shuts the server down.
 3. The server runs for only a few minutes per day.
 
+### Why 10:00?
+
+- By 10:00 Budapest time in winter, the Hong Kong, Shanghai and Shenzhen markets are closed, so Bali saves final closing prices.
+- The US market is not open yet, so US-listed stocks show the previous trading day's close.
+- The server is stopped after each run, so I pay for compute only while it is running.
+- Known issue: China has no daylight saving time. In summer, Hong Kong closes around 10:00-10:10 Budapest time, so I plan to switch the schedule to the Hong Kong time zone.
+
 ### Security design
 
 - **No inbound ports, no SSH keys**: access only through AWS Systems Manager Session Manager
@@ -141,6 +148,13 @@ cd /home/ssm-user/bali-asian-stock-data-fetcher && sudo -u ssm-user timeout 20m 
 ### AWS services used
 
 Amazon EC2 (Amazon Linux 2023, t3.micro) · Amazon EventBridge Scheduler · AWS Systems Manager (Session Manager, Run Command) · AWS IAM · AWS KMS · AWS CloudTrail · AWS Budgets
+
+## Challenges and what I learned
+
+- **Silent failures are worse than crashes.** One test run finished "successfully" but saved missing prices (NaN) over good data. A crash would have been noticed. I restored the database from a backup and added a NaN check.
+- **"Success" does not prove the data is good.** AWS cuts the output at 24,000 characters, so the failed tickers list at the end was missing. I checked the number of processed stocks instead, and I plan to print the important lines first.
+- **Least privilege limits the damage.** The scheduler role has only the two permissions it needs. If someone misused it, they could not reach the rest of my AWS account.
+- **Starting from zero.** This is my first IT project, and new ideas kept coming while I was building it. I am proud that Bali is now a working base for the whole planned system.
 
 ## Known limitations
 
