@@ -1,3 +1,4 @@
+import sys
 import pandas as pd
 import yfinance as yf
 from bali_memory import init_database, save_report
@@ -107,6 +108,9 @@ for item in portfolio:
         print(f"Error occurred while fetching data for {name} ({ticker}): {e}")
         failed_tickers.append(ticker)
 print("Failed tickers:", failed_tickers)
+if not report_data:
+    print("ERROR: No valid data collected, report skipped.")
+    sys.exit(1)
 # Create the pandas DataFrame from the collected report data, sort it by sector, and reset the index
 report_df = pd.DataFrame(report_data)
 report_df = report_df.sort_values(by="Sector").reset_index(drop=True)
