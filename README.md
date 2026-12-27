@@ -12,6 +12,7 @@ This is a learning project. I am building it step by step, with the help of AI a
 - Prints a report sorted by sector
 - Handles missing data and errors, and lists the tickers that failed
 - Skips tickers whose first or latest closing price is missing (NaN) and lists them as failed
+- Returns an exit code: 0 (all stocks saved), 1 (no data), 2 (some stocks missing)
 
 ## Coverage
 
@@ -152,7 +153,7 @@ Amazon EC2 (Amazon Linux 2023, t3.micro) · Amazon EventBridge Scheduler · AWS 
 ## Challenges and what I learned
 
 - **Silent failures are worse than crashes.** One test run finished "successfully" but saved missing prices (NaN) over good data. A crash would have been noticed. I restored the database from a backup and added a NaN check.
-- **"Success" does not prove the data is good.** AWS cuts the output at 24,000 characters, so the failed tickers list at the end was missing. I checked the number of processed stocks instead, and I plan to print the important lines first.
+- **"Success" does not prove the data is good.** AWS cuts the output at 24,000 characters, so at first the failed tickers list at the end was missing. I shortened the output and moved the list before the report, so now it is fully visible.
 - **Least privilege limits the damage.** The scheduler role has only the two permissions it needs. If someone misused it, they could not reach the rest of my AWS account.
 - **Starting from zero.** This is my first IT project, and new ideas kept coming while I was building it. I am proud that Bali is now a working base for the whole planned system.
 

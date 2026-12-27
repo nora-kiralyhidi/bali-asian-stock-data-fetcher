@@ -120,4 +120,7 @@ print("Columns:", report_df.columns.tolist())
 print("Number of data rows:", len(report_df))
 
 print("\n" + report_df.to_string(index=False))
-print("\n--- Bali successfully completed with sector-specific data! ---")
+if failed_tickers:
+    print(f"\n--- Bali finished with missing data: {len(report_df)} of {len(portfolio)} stocks saved ---")
+    sys.exit(2)
+print(f"\n--- Bali successfully completed: all {len(portfolio)} stocks saved ---")
