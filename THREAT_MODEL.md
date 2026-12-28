@@ -48,14 +48,14 @@ Each threat is linked to a trust boundary (TB) from section 3. Status shows whet
 | T7 | TB3 | Tampering | Incomplete or wrong data is saved to the database | Empty and NaN prices are rejected; exit code 2 if any ticker is missing | Partly done |
 | T8 | TB3 | Denial of service | Yahoo Finance blocks requests or returns no data, and Bali crashes on empty data | Handle empty results without crashing | Done |
 | T9 | TB4 | Elevation of privilege | The scheduler role is misused to do more than start the instance | Least privilege: one instance, one document; trust policy with aws:SourceAccount | Done |
-| T10 | TB4 | Denial of service | A scheduler run fails and nobody notices | Run Command history; CloudWatch alerts | Partly done |
+| T10 | TB4 | Denial of service | A scheduler run fails and nobody notices | Run Command shows Failed if Bali returns a non-zero exit code; CloudWatch alerts planned | Partly done |
 | T11 | TB5 | Elevation of privilege | Bali runs as ssm-user, which has passwordless sudo by default | Bali runs as non-root; remove sudo or use a dedicated user | Partly done |
 | T12 | TB5 | Information disclosure | Temporary credentials are stolen from the instance metadata service | IMDSv2 required | Done |
 | T13 | TB5 | Denial of service (cost) | The instance keeps running after a failed run and creates costs | 20-minute timeout, shutdown always runs; monthly budget alert | Done |
 
 ## 5. Review
 
-Status on 27 December 2026: 13 threats identified, 9 done, 4 partly done.
+Status on 28 December 2026: 13 threats identified, 9 done, 4 partly done.
 
 Next steps, ordered by risk (likelihood x impact):
 

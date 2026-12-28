@@ -139,11 +139,13 @@ flowchart LR
 ### Daily run command
 
 ```bash
-cd /home/ssm-user/bali-asian-stock-data-fetcher && sudo -u ssm-user timeout 20m .venv/bin/python asia_app.py; shutdown -h +1
+cd /home/ssm-user/bali-asian-stock-data-fetcher && sudo -u ssm-user timeout 20m .venv/bin/python asia_app.py; code=$?; shutdown -h +1; exit $code
 ```
 
 - `&&` runs Bali only if the directory change succeeded
 - `;` makes sure the shutdown always happens, even if Bali fails
+- `code=$?` saves Bali's exit code before the next command overwrites it
+- `exit $code` passes it to AWS, so Run Command shows Failed if any data is missing
 - `sudo -u ssm-user` runs Bali as a regular user instead of root (least privilege on the server too)
 
 ### AWS services used
