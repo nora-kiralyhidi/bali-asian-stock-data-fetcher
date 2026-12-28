@@ -1,6 +1,6 @@
 # Bali – Asian Stock Market Data Fetcher
 
-Bali is a small Python project that collects and stores recent price data for 46 Chinese companies listed in Hong Kong, Shanghai, Shenzhen and the United States. It is the first building block (the "Data Fetcher") of a larger, planned multi-agent analysis system.
+Bali is a small Python project that collects and stores recent price data for 46 stocks of 39 Chinese companies listed in Hong Kong, mainland China and the United States. It is the first building block (the "Data Fetcher") of a larger, planned multi-agent analysis system.
 
 This is a learning project. I am building it step by step, with the help of AI assistants, and I make sure I understand and can explain every part of the code.
 
